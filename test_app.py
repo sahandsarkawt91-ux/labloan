@@ -16,7 +16,8 @@ from cryptography.fernet import Fernet
 
 # Test keys only. They are set BEFORE the app is imported, and load_dotenv()
 # never overwrites a value that is already set, so the real .env is not used.
-os.environ["SECRET_KEY"] = "pytest-only-secret-key-not-a-real-one"
+# In the pipeline SECRET_KEY comes from the GitHub repository secret, so we keep it.
+os.environ.setdefault("SECRET_KEY", "pytest-only-secret-key-not-a-real-one")
 os.environ["DATA_KEY"] = Fernet.generate_key().decode()
 
 import init_db                      # noqa: E402  (must come after the keys)
