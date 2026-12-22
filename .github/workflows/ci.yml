@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+# The pipeline may only read the code, never change it
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # From Settings > Secrets and variables > Actions. The log shows it as ***
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install the packages
+        run: pip install -r requirements.txt
+      - name: Run the tests
+        run: pytest -q
