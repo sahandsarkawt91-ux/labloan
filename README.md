@@ -108,3 +108,9 @@ python -m http.server 8000 --bind 127.0.0.1 --directory demos
    OFF: the click lands on LabLoan's Approve button and loan 4 is approved.
 
 Do each demo ON first, then OFF (the OFF demo changes the data), then run `python init_db.py`.
+
+## The pipeline (GitHub Actions)
+
+`.github/workflows/ci.yml` runs pytest after every push and on every pull request.
+`SECRET_KEY` comes from a GitHub repository secret. `main` is protected: a change needs
+a pull request, 1 approval and a green `test` check.
