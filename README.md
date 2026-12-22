@@ -114,3 +114,16 @@ Do each demo ON first, then OFF (the OFF demo changes the data), then run `pytho
 `.github/workflows/ci.yml` runs pytest after every push and on every pull request.
 `SECRET_KEY` comes from a GitHub repository secret. `main` is protected: a change needs
 a pull request, 1 approval and a green `test` check.
+
+## Run it with Docker
+
+Fill in `.env` first (see above, no quotes). Then, in this folder:
+
+```
+docker build -t myapp:v1 .
+docker run --rm -p 5000:5000 --env-file .env myapp:v1
+```
+
+Open **http://localhost:5000**. Stop it with Ctrl+C. Every start makes fresh demo data.
+On a Mac, AirPlay Receiver also uses port 5000: turn it off first in
+System Settings > General > AirDrop & Handoff.
