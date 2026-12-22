@@ -9,6 +9,9 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # From Settings > Secrets and variables > Actions. The log shows it as ***
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
     steps:
       - name: Get the code
         uses: actions/checkout@v7
