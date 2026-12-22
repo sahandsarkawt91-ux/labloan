@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My loans{% endblock %}
+{% block content %}
+<h1>My loans</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="POST" action="{{ url_for('new_loan') }}" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Ask for an item</h2>
+  <div class="row">
+    <label>Item
+      <select name="equipment_id">
+        {% for item in items %}
+        <option value="{{ item.id }}">{{ item.code }} · {{ item.name }} ({{ item.free }} free)</option>
+        {% endfor %}
+      </select></label>
+    <label>Days <input name="days" type="number" min="1" max="14" value="7" required></label>
+  </div>
+  <label>Reason <input name="reason" maxlength="80" placeholder="e.g. Signals lab, week 9" required></label>
+  <button>Send request</button>
+</form>
+<table>
+  <tr><th>#</th><th>Item</th><th>Days</th><th>Asked on</th><th>Status</th></tr>
+  {% for loan in loans %}
+  <tr>
+    <td><a href="{{ url_for('loan_detail', loan_id=loan.id) }}">{{ loan.id }}</a></td>
+    <td>{{ loan.item }}</td>
+    <td>{{ loan.days }}</td>
+    <td>{{ loan.created }}</td>
+    <td><span class="status {{ loan.status }}">{{ loan.status }}</span></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No loans yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

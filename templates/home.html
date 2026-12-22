@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Equipment{% endblock %}
+{% block content %}
+<h1>Borrow lab equipment</h1>
+<p class="lead">Ask for an item, and the lab admin approves or rejects your request. You only ever see your own loans.</p>
+<table>
+  <tr><th>Code</th><th>Item</th><th>Free now</th></tr>
+  {% for item in items %}
+  <tr>
+    <td class="code">{{ item.code }}</td>
+    <td>{{ item.name }}</td>
+    <td>{{ item.free }} of {{ item.quantity }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% if not user %}
+<p><a class="button" href="{{ url_for('login') }}">Log in to ask for an item</a></p>
+{% endif %}
+{% endblock %}

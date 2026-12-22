@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Review loan {{ loan.id }}{% endblock %}
+{% block content %}
+<h1>Review loan #{{ loan.id }}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="card">
+  {% if actions %}
+  <div class="decide">
+    {% for action in actions %}
+    <form method="POST" action="{{ url_for('decide_loan', loan_id=loan.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{{ action }}">
+      <button class="{{ action }}">{% if action == "return" %}Mark returned{% else %}{{ action|capitalize }}{% endif %}</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p><b>Student:</b> {{ loan.username }} · {{ phone }}</p>
+  <p><b>Item:</b> {{ loan.item }} ({{ free }} free now)</p>
+  <p><b>Days:</b> {{ loan.days }}</p>
+  <p><b>Reason:</b> {{ loan.reason }}</p>
+  <p><b>Status:</b> <span class="status {{ loan.status }}">{{ loan.status }}</span></p>
+</div>
+<p><a href="{{ url_for('admin_desk') }}">Back to the admin desk</a></p>
+{% endblock %}

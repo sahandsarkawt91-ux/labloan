@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Admin desk{% endblock %}
+{% block content %}
+<h1>Admin desk</h1>
+<h2>Waiting for a decision</h2>
+<table>
+  <tr><th>#</th><th>Student</th><th>Item</th><th>Days</th><th>Asked on</th><th></th></tr>
+  {% for loan in waiting %}
+  <tr>
+    <td>{{ loan.id }}</td><td>{{ loan.username }}</td><td>{{ loan.item }}</td>
+    <td>{{ loan.days }}</td><td>{{ loan.created }}</td>
+    <td><a class="button small" href="{{ url_for('review_loan', loan_id=loan.id) }}">Review</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Nothing is waiting.</td></tr>
+  {% endfor %}
+</table>
+<h2>All other loans</h2>
+<table>
+  <tr><th>#</th><th>Student</th><th>Item</th><th>Days</th><th>Status</th><th></th></tr>
+  {% for loan in others %}
+  <tr>
+    <td>{{ loan.id }}</td><td>{{ loan.username }}</td><td>{{ loan.item }}</td><td>{{ loan.days }}</td>
+    <td><span class="status {{ loan.status }}">{{ loan.status }}</span></td>
+    <td><a href="{{ url_for('review_loan', loan_id=loan.id) }}">Open</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

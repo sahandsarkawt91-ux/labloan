@@ -1,0 +1,85 @@
+/* LabLoan: a plain "equipment tag" look. No JavaScript anywhere in the app. */
+:root {
+  --paper: #f5f2ea;
+  --ink: #1e2b33;
+  --muted: #5d6b73;
+  --line: #d8d2c4;
+  --orange: #d9661f;   /* like a safety tag */
+  --teal: #1f6f78;
+  --green: #2f7d32;
+  --red: #b3261e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 24px;
+  background: var(--ink);
+  color: #fff;
+}
+.bar a { color: #fff; text-decoration: none; margin-left: 18px; }
+.brand { font-weight: 700; font-size: 20px; margin-left: 0 !important; }
+.tag {
+  display: inline-block;
+  background: var(--orange);
+  padding: 0 6px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+}
+.who { margin-left: 18px; color: #c9d3d8; font-size: 14px; }
+nav { display: flex; align-items: center; }
+form.inline { display: inline; margin: 0; }
+button.link { background: none; border: 0; color: #fff; padding: 0; margin-left: 18px; font: inherit; cursor: pointer; text-decoration: underline; }
+main { max-width: 860px; margin: 0 auto; padding: 24px; }
+h1 { margin: 8px 0 12px; font-size: 28px; }
+h2 { margin: 24px 0 8px; font-size: 18px; color: var(--teal); }
+.lead { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: #ece7db; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+td.code { font-family: Consolas, monospace; color: var(--orange); font-weight: 700; }
+.card { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--orange); padding: 16px 20px; margin-bottom: 20px; }
+.card.narrow { max-width: 420px; }
+.card h2 { margin-top: 0; }
+.card p { margin: 6px 0; }
+label { display: block; margin-bottom: 12px; font-weight: 600; }
+label small { font-weight: 400; color: var(--muted); }
+input, select { display: block; width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #b9b2a3; border-radius: 3px; font: inherit; background: #fff; }
+.row { display: flex; gap: 16px; }
+.row label:first-child { flex: 3; }
+.row label:last-child { flex: 1; }
+button, .button {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  border: 0;
+  border-radius: 3px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.button.small { padding: 4px 12px; font-size: 14px; }
+button.approve { background: var(--green); }
+button.reject { background: var(--red); }
+button.quiet { background: #fff; color: var(--red); border: 1px solid var(--red); }
+.decide { display: flex; gap: 12px; margin-bottom: 12px; }
+.decide form { margin: 0; }
+.decide button { width: 150px; padding: 12px 0; font-size: 17px; }
+.error { background: #fbe9e7; border-left: 6px solid var(--red); padding: 10px 14px; }
+.status { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e0e0e0; }
+.status.pending { background: #fdebd3; color: #8a4510; }
+.status.approved { background: #dcefdc; color: var(--green); }
+.status.rejected { background: #f6d9d6; color: var(--red); }
+.status.returned, .status.cancelled { background: #e3e8ea; color: var(--muted); }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Clickjacking demo (new concept 3). An invented "vote" page that a student sends to the lab admin.
+  LabLoan's review page for loan 4 is loaded in an INVISIBLE frame on top of this page.
+  The admin thinks they click "VOTE", but the click really lands on LabLoan's "Approve" button.
+  Serve it with:  python -m http.server 8000 --directory demos
+  then open:      http://localhost:8000/clickjack.html
+  Tick "Show the hidden page" to let the class see the frame.
+  If "Approve" is not exactly under "VOTE" on your screen, change top/left of #bait below.
+  Only for our own app on localhost, with invented data.
+-->
+<html>
+<head>
+  <title>UKH Lab Awards 2026</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff8e7; }
+    #stage { position: relative; width: 900px; height: 640px; margin: 20px auto; }
+    #decoy { padding: 10px 30px; }
+    #decoy h1 { color: #b5541b; margin-bottom: 4px; }
+    /* The fake button, placed exactly where LabLoan's Approve button is inside the frame */
+    #bait {
+      position: absolute; top: 158px; left: 70px;
+      width: 150px; height: 49px;
+      background: #b5541b; color: #fff; font-size: 20px; font-weight: bold;
+      border: 0; border-radius: 3px;
+    }
+    /* The real LabLoan page: on top of everything, but invisible */
+    iframe {
+      position: absolute; top: 0; left: 0;
+      width: 900px; height: 640px; border: 0;
+      opacity: 0.0001; z-index: 2;
+    }
+    /* For the class: tick the box to make the frame half visible */
+    #show:checked ~ #stage iframe { opacity: 0.5; outline: 3px dashed red; }
+    label { display: block; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="show"><label for="show">Show the hidden page (for the class)</label>
+  <div id="stage">
+    <div id="decoy">
+      <h1>UKH Lab Awards 2026</h1>
+      <p>Who is the most helpful lab admin this year? One click to vote for yourself!</p>
+    </div>
+    <button id="bait">VOTE</button>
+    <iframe src="http://localhost:5000/admin/loans/4"></iframe>
+  </div>
+</body>
+</html>

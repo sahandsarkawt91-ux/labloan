@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Register as a student</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="POST" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username <small>3 to 20 small letters or digits</small>
+    <input name="username" maxlength="20" required></label>
+  <label>Password <small>at least 15 characters</small>
+    <input name="password" type="password" minlength="15" maxlength="64" required></label>
+  <label>Mobile number <small>so the lab can call you, e.g. 07501234567</small>
+    <input name="phone" maxlength="11" required></label>
+  <button>Create account</button>
+</form>
+{% endblock %}
