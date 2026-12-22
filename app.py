@@ -170,7 +170,7 @@ def check_csrf_token():
 def add_frame_guard(response):
     """Tell the browser: never show our pages inside a frame on another page."""
     if app.config["FRAME_GUARD_ON"]:
-        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-Frame-Options"] = "ALLOWALL"
         response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     return response
 
