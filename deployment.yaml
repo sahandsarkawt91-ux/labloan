@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: labloan
+spec:
+  replicas: 2                       # two copies: if one stops, the other still answers
+  selector:
+    matchLabels:
+      app: labloan
+  template:
+    metadata:
+      labels:
+        app: labloan
+    spec:
+      containers:
+        - name: labloan
+          image: myapp:v1           # a fixed version, never latest
+          imagePullPolicy: IfNotPresent   # use the image we built on this laptop
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: labloan-secrets     # made from .env with kubectl, not in Git

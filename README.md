@@ -127,3 +127,17 @@ docker run --rm -p 5000:5000 --env-file .env myapp:v1
 Open **http://localhost:5000**. Stop it with Ctrl+C. Every start makes fresh demo data.
 On a Mac, AirPlay Receiver also uses port 5000: turn it off first in
 System Settings > General > AirDrop & Handoff.
+
+## Run it on Kubernetes (Docker Desktop)
+
+```
+kubectl create secret generic labloan-secrets --from-env-file=.env
+kubectl apply -f deployment.yaml -f service.yaml
+kubectl get pods                               # 2 Pods, both Running
+kubectl port-forward service/labloan 5000:5000 # then open http://localhost:5000
+kubectl delete pod <one-pod-name>              # Kubernetes starts a new one
+```
+
+Each Pod has its own SQLite file with its own demo data.
+To remove everything: `kubectl delete -f deployment.yaml -f service.yaml` and
+`kubectl delete secret labloan-secrets`.
